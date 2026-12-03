@@ -1,0 +1,60 @@
+VERSION ""
+
+NS_ :
+	BA_DEF_
+	BA_DEF_DEF_
+	BA_
+
+BS_:
+
+BU_: Engine Trans Brake
+
+BO_ 2364539904 EEC1: 8 Engine
+ SG_ EngSpeed : 24|16@1+ (0.125,0) [0|8031.875] "rpm" Vector__XXX
+
+BO_ 2364539392 ETC1: 8 Trans
+ SG_ OutShaftSpeed : 8|16@1+ (0.125,0) [0|8031.875] "rpm" Vector__XXX
+
+BO_ 2566844672 CCVS1: 8 Engine
+ SG_ WheelSpeed : 8|16@1+ (0.00390625,0) [0|250.996] "km/h" Vector__XXX
+
+BO_ 2566843904 ET1: 8 Engine
+ SG_ CoolantTemp : 0|8@1+ (1,-40) [-40|210] "degC" Vector__XXX
+
+BO_ 2364539147 EBC1: 8 Brake
+ SG_ BrakePedalPos : 8|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+
+BO_ 2566834944 DM1: 20 Engine
+ SG_ MIL : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 2348810243 TSC1_TE: 8 Trans
+ SG_ ReqSpeed : 8|16@1+ (0.125,0) [0|8031.875] "rpm" Vector__XXX
+
+CM_ "J1939 example network
+(multi-line comment containing BO_ 1 Fake: 8 X)";
+BA_DEF_  "ProtocolType" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "cyclic","NotUsed","IfActive","noMsgSendType",
+ "OnChange","CyclicIfActive","CyclicAndOnChange";
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 65535;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_DEF_  "ProtocolType" "J1939";
+BA_DEF_DEF_  "Baudrate" 250000;
+BA_DEF_DEF_  "DBName" "";
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgSendType" "cyclic";
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_DEF_DEF_  "VFrameFormat" "J1939PG";
+BA_ "ProtocolType" "J1939";
+BA_ "Baudrate" 250000;
+BA_ "DBName" "J1939_Powertrain";
+BA_ "GenMsgCycleTime" BO_ 2364539904 10;
+BA_ "GenMsgCycleTime" BO_ 2364539392 10;
+BA_ "GenMsgCycleTime" BO_ 2566844672 100;
+BA_ "GenMsgCycleTime" BO_ 2566843904 1000;
+BA_ "GenMsgCycleTime" BO_ 2364539147 20;
+BA_ "GenMsgCycleTime" BO_ 2566834944 1000;
+BA_ "GenMsgCycleTime" BO_ 2348810243 10;
+BA_ "VFrameFormat" BO_ 2364539904 3;

@@ -1,0 +1,55 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: Master IO_Node3 Drive5
+
+BO_ 128 SYNC: 0 Master
+
+BO_ 0 NMT: 2 Master
+ SG_ Cmd : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 387 IO3_TPDO1: 8 IO_Node3
+ SG_ DigIn : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 515 IO3_RPDO1: 4 Master
+ SG_ DigOut : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 389 Drive5_TPDO1: 8 Drive5
+ SG_ ActVel : 0|32@1- (1,0) [0|0] "" Vector__XXX
+
+BO_ 517 Drive5_RPDO1: 8 Master
+ SG_ TgtVel : 0|32@1- (1,0) [0|0] "" Vector__XXX
+
+BO_ 133 Drive5_EMCY: 8 Drive5
+ SG_ ErrCode : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 1795 IO3_Heartbeat: 1 IO_Node3
+ SG_ State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1797 Drive5_Heartbeat: 1 Drive5
+ SG_ State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BA_DEF_  "ProtocolType" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","Spontaneous","CyclicAndSpontaneous";
+BA_DEF_ BO_  "GenMsgDelayTime" INT 0 65535;
+BA_DEF_DEF_  "ProtocolType" "CANopen";
+BA_DEF_DEF_  "Baudrate" 250000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_  "GenMsgDelayTime" 0;
+BA_ "ProtocolType" "CANopen";
+BA_ "GenMsgCycleTime" BO_ 128 10;
+BA_ "GenMsgCycleTime" BO_ 387 20;
+BA_ "GenMsgCycleTime" BO_ 515 20;
+BA_ "GenMsgCycleTime" BO_ 389 10;
+BA_ "GenMsgCycleTime" BO_ 517 10;
+BA_ "GenMsgSendType" BO_ 133 1;
+BA_ "GenMsgDelayTime" BO_ 133 100;
+BA_ "GenMsgSendType" BO_ 0 1;
+BA_ "GenMsgCycleTime" BO_ 1795 100;
+BA_ "GenMsgCycleTime" BO_ 1797 100;

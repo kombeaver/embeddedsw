@@ -1,0 +1,6 @@
+Bus,Protocol,Message Name,CAN ID (hex),CANopen Object,Node ID,J1939 Priority,PGN (hex),Source Address,Payload (bytes),Period (ms),Send Type,Min Interval (ms),Transmitter
+CAN1,CANopen,Sensor7_TPDO1,,TPDO1,7,,,,6,20,Cyclic,,Sensor7
+CAN1,CANopen,Sensor7_HB,,HEARTBEAT,7,,,,,100,Cyclic,,Sensor7
+CAN1,J1939,Aux_Proprietary,,,,6,FF10,2A,8,50,Cyclic,,AuxECU
+# this line is a comment
+CAN1,J1939,Aux_Event,,,,6,FF11,2A,8,,Event,200,AuxECU
